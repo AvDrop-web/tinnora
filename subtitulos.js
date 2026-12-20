@@ -1,73 +1,74 @@
 // Subtítulos del vídeo: [inicio en segundos, fin en segundos, "texto"]
+// Vídeo del 20/12/2026 (56 s).
 window.TINNORA_SUBTITULOS = [
  [
-  0.05,
-  1.05,
-  "Hola, soy Toni"
+  1.56,
+  3.7,
+  "¿Tú también oyes un pitido"
  ],
  [
-  1.05,
-  3.04,
-  "y he creado el proyecto TINNORA"
+  4.37,
+  6.65,
+  "cuando todo está en silencio?"
  ],
  [
-  3.04,
-  5.69,
-  "para gente que tenga pitidos, como yo."
+  7.73,
+  11.2,
+  "Yo sí. Me llamo Toni y llevo años con él."
  ],
  [
-  5.69,
-  8.35,
-  "Me gustaría compartir este vídeo y este proyecto"
+  11.67,
+  18.35,
+  "Y como a muchos, nadie me ha sabido explicar bien qué me pasa."
  ],
  [
-  8.35,
-  10.01,
-  "con gente que tenga pitidos."
+  18.91,
+  22.4,
+  "Por eso he creado TINNORA:"
  ],
  [
-  10.01,
-  12.11,
-  "Si conocéis a alguien, por favor, compartirlo."
+  22.66,
+  27.75,
+  "una comunidad sin ánimo de lucro donde contamos cómo vivimos con el pitido,"
  ],
  [
-  12.11,
-  13.98,
-  "Hay unas preguntas iniciales"
+  28.15,
+  31.7,
+  "para que médicos e investigadores lo entiendan mejor."
  ],
  [
-  13.98,
-  16.3,
-  "y poco a poco crecer la comunidad"
+  31.7,
+  33.6,
+  "Son unas preguntas sencillas,"
  ],
  [
-  16.3,
-  19.08,
-  "y conseguir que doctores e investigadores nos ayuden"
+  33.6,
+  36.85,
+  "y luego una pregunta cada domingo, de un clic,"
  ],
  [
-  19.08,
-  20.23,
-  "y tengan datos."
+  37.42,
+  41.0,
+  "para que veas cómo evoluciona el tuyo."
  ],
  [
-  20.23,
-  22.89,
-  "Si tienes un pitido o conoces a alguien,"
+  41.26,
+  45.2,
+  "Tus datos van siempre sin tu nombre."
  ],
  [
-  22.89,
-  24.79,
-  "por favor, comparte la web"
+  46.17,
+  49.05,
+  "No te prometo una cura."
  ],
  [
-  24.79,
-  26.45,
-  "y que entre en TINNORA.org."
+  49.79,
+  52.25,
+  "Te prometo que no estarás solo."
  ],
  [
-  26.45,
-  27.6,
-  "Creemos algo grande."
+  52.72,
+  55.7,
+  "Pulsa «Unirme» y empezamos juntos."
  ]
 ];
