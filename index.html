@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TINNORA · Unidos para encontrar respuestas</title>
+<meta name="description" content="Una comunidad de personas que convivimos con acúfenos, junto a médicos e investigadores que quieren entenderlos. Únete y cuenta tu día a día.">
+<meta property="og:title" content="TINNORA · Unidos para encontrar respuestas">
+<meta property="og:description" content="Una comunidad para quienes convivimos con un pitido en los oídos. Únete a la comunidad.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tinnora.org/">
+<meta property="og:image" content="https://tinnora.org/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#145A66">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Ccircle cx='9' cy='17' r='4' fill='%23145A66'/%3E%3Cpath d='M16 9a11 11 0 0 1 0 16' stroke='%23145A66' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Cpath d='M22 5a17 17 0 0 1 0 24' stroke='%23145A66' stroke-width='3' fill='none' stroke-linecap='round' opacity='.55'/%3E%3C/svg%3E">
+<style>
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("fonts/atkinson-regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("fonts/atkinson-bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+:root {
+  --fondo: #F6F4EF;
+  --tinta: #17212B;
+  --texto-suave: #3E4955;
+  --texto-tenue: #4A5561;
+  --principal: #145A66;
+  --principal-oscuro: #0E434C;
+  --principal-claro: #DCEBEC;
+  --borde: #C9CFCF;
+  --blanco: #FFFFFF;
+  --error: #A3261B;
+}
+html { font-size: 100%; }
+html.texto-grande { font-size: 112.5%; }
+html.texto-muy-grande { font-size: 125%; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--tinta);
+  font-family: "Atkinson Hyperlegible", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+a { color: var(--principal); font-weight: 700; }
+a:hover { color: var(--principal-oscuro); }
+:focus-visible { outline: 3px solid #E08A1E; outline-offset: 3px; }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.pagina { max-width: 70rem; margin: 0 auto; padding: 1.5rem 1.25rem 2rem; display: flex; flex-direction: column; gap: 2rem; }
+
+.cabecera { display: flex; align-items: center; gap: .625rem; }
+.marca { font-size: 1.5rem; font-weight: 700; letter-spacing: .19rem; flex-grow: 1; }
+.boton-redondo {
+  min-width: 3rem; height: 3rem; padding: 0 .9rem; border-radius: 1.5rem;
+  border: 2px solid var(--borde); background: var(--blanco); color: var(--tinta);
+  font: inherit; font-size: 1.125rem; font-weight: 700; cursor: pointer;
+}
+
+.cabecera svg { flex-shrink: 0; }
+@media (max-width: 380px) { .marca { font-size: 1.2rem; letter-spacing: .08rem; } .boton-entrar { padding: 0 .9rem; } .cabecera { gap: .4rem; } }
+.boton-entrar { display: inline-flex; align-items: center; height: 3rem; padding: 0 1.25rem; border-radius: 1.5rem; background: var(--principal); color: var(--blanco); font-size: 1.125rem; font-weight: 700; text-decoration: none; }
+.boton-entrar:hover { background: var(--principal-oscuro); color: var(--blanco); }
+.columnas { display: flex; flex-wrap: wrap; gap: 2.5rem; align-items: flex-start; }
+.historia { flex: 1 1 27rem; min-width: 0; display: flex; flex-direction: column; gap: 1.375rem; }
+.apuntarse { flex: 1 1 23rem; min-width: 0; display: flex; flex-direction: column; gap: 1.125rem; }
+
+.estado { align-self: flex-start; margin: 0; padding: .5rem .875rem; border-radius: 1.25rem; background: var(--principal-claro); color: var(--principal-oscuro); font-size: 1.0625rem; font-weight: 700; }
+h1 { margin: 0; font-size: clamp(2.25rem, 6vw, 3rem); line-height: 1.1; }
+.intro { margin: 0; font-size: 1.3125rem; color: var(--texto-suave); max-width: 34rem; }
+
+.video { position: relative; border-radius: 1.375rem; overflow: hidden; background: #2B3A44; aspect-ratio: 9 / 12; max-height: 34rem; }
+.video video { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; display: block; }
+.subtitulo { position: absolute; left: 1rem; right: 1rem; bottom: 4.25rem; text-align: center; pointer-events: none; }
+.subtitulo span { display: inline; padding: .2em .45em; border-radius: .4rem; background: rgba(10, 18, 24, .78); color: #FFFFFF; font-size: 1.3rem; font-weight: 700; line-height: 1.6; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.subtitulo:empty { display: none; }
+.boton-sonido { position: absolute; top: 1rem; right: 1rem; display: inline-flex; align-items: center; gap: .5rem; min-height: 3rem; padding: 0 1.1rem; border-radius: 1.5rem; border: none; background: #FFFFFF; color: var(--tinta); font: inherit; font-size: 1.0625rem; font-weight: 700; box-shadow: 0 2px 10px rgba(0,0,0,.25); cursor: pointer; }
+.video-aviso { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .75rem; color: #E4E8EA; text-align: center; padding: 1.5rem; }
+.video.listo .video-aviso { display: none; }
+
+.cita { margin: 0; font-size: 1.375rem; line-height: 1.4; font-weight: 700; }
+.firma { margin: .375rem 0 0; font-size: 1.125rem; color: var(--texto-suave); }
+
+.contador { display: flex; align-items: center; gap: 1rem; background: var(--tinta); color: var(--blanco); border-radius: 1.25rem; padding: 1.25rem 1.375rem; }
+.contador p { margin: 0; font-size: 1.1875rem; line-height: 1.35; }
+.contador strong { display: block; font-size: 1.875rem; line-height: 1.1; }
+
+.tarjeta { background: var(--blanco); border-radius: 1.25rem; padding: 1.5rem; display: flex; flex-direction: column; gap: 1.125rem; }
+.tarjeta h2 { margin: 0; font-size: 1.625rem; line-height: 1.2; }
+.campo { display: flex; flex-direction: column; gap: .5rem; }
+.campo label, legend { font-size: 1.125rem; font-weight: 700; }
+input[type="text"], input[type="tel"], input[type="email"] {
+  height: 3.625rem; padding: 0 1rem; border-radius: .875rem; border: 2px solid var(--borde);
+  background: var(--blanco); font: inherit; font-size: 1.3125rem; color: var(--tinta); width: 100%;
+}
+input[type="text"]:focus, input[type="tel"]:focus, input[type="email"]:focus { border-color: var(--principal); }
+fieldset { margin: 0; padding: 0; border: none; display: flex; flex-direction: column; gap: .5rem; }
+legend { padding: 0; margin-bottom: .5rem; }
+.opcion input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.opcion span {
+  display: flex; align-items: center; min-height: 3.25rem; padding: .5rem 1rem; border-radius: .875rem;
+  border: 2px solid var(--borde); background: var(--blanco); font-size: 1.125rem; font-weight: 700; cursor: pointer;
+}
+.opcion input:checked + span { border: 3px solid var(--principal); background: var(--principal-claro); color: var(--principal-oscuro); }
+.opcion input:focus-visible + span { outline: 3px solid #E08A1E; outline-offset: 3px; }
+.consentimiento { display: flex; align-items: flex-start; gap: .75rem; font-size: 1.0625rem; line-height: 1.4; }
+.consentimiento input { width: 1.625rem; height: 1.625rem; margin: .125rem 0 0; flex-shrink: 0; accent-color: var(--principal); }
+.boton-principal {
+  height: 4rem; border-radius: 2rem; border: none; background: var(--principal); color: var(--blanco);
+  font: inherit; font-size: 1.375rem; font-weight: 700; cursor: pointer;
+}
+.boton-principal:hover { background: var(--principal-oscuro); }
+.boton-principal:disabled { opacity: .7; cursor: wait; }
+.boton-secundario {
+  display: flex; align-items: center; justify-content: center; gap: .625rem; min-height: 3.625rem; padding: .5rem 1rem;
+  border-radius: 1.8rem; border: 2px solid var(--principal); background: var(--blanco); color: var(--principal);
+  font: inherit; font-size: 1.1875rem; font-weight: 700; cursor: pointer;
+}
+.enlace-otras { align-self: center; min-height: 3rem; padding: 0 .5rem; border: none; background: none; color: var(--principal); font: inherit; font-size: 1.0625rem; font-weight: 700; text-decoration: underline; cursor: pointer; }
+.mensaje-error { margin: 0; color: var(--error); font-size: 1.0625rem; font-weight: 700; }
+.opcion-compartir { display: flex; align-items: center; gap: .75rem; min-height: 3.25rem; padding: .625rem 1rem; border-radius: .875rem; border: 2px dashed var(--principal); background: var(--blanco); color: var(--principal-oscuro); font: inherit; font-size: 1.125rem; font-weight: 700; text-align: left; cursor: pointer; }
+.opcion-compartir svg { flex-shrink: 0; }
+.opcion-compartir small { display: block; font-size: .9375rem; font-weight: 400; color: var(--texto-tenue); }
+.opcion-compartir:hover { background: var(--principal-claro); }
+.zona-compartir { display: flex; flex-direction: column; gap: 1.125rem; }
+.destacada { border: 3px solid var(--principal); }
+.ventajas { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: .5rem; }
+.ventajas li { position: relative; padding-left: 2rem; font-size: 1.125rem; }
+.ventajas li::before { content: ""; position: absolute; left: .25rem; top: .45em; width: .8rem; height: .45rem; border-left: 3px solid var(--principal); border-bottom: 3px solid var(--principal); transform: rotate(-45deg); }
+.enlace-boton { display: flex; align-items: center; justify-content: center; text-decoration: none; }
+.enlace-boton:hover { color: var(--blanco); }
+.nota { margin: 0; font-size: 1.0625rem; color: var(--texto-suave); }
+.gracias p { margin: 0; color: var(--texto-suave); }
+
+.pie { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; padding-top: 1.25rem; border-top: 1px solid #DDE2E2; font-size: 1.0625rem; color: var(--texto-tenue); }
+</style>
+</head>
+<body>
+<div class="pagina">
+
+  <header class="cabecera">
+    <svg width="36" height="36" viewBox="0 0 34 34" aria-hidden="true"><circle cx="9" cy="17" r="4" fill="#145A66"/><path d="M16 9a11 11 0 0 1 0 16" stroke="#145A66" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M22 5a17 17 0 0 1 0 24" stroke="#145A66" stroke-width="3" fill="none" stroke-linecap="round" opacity=".55"/></svg>
+    <span class="marca">TINNORA</span>
+    <button class="boton-redondo" id="tamano-texto" type="button" aria-label="Aumentar el tamaño del texto">A+</button>
+    <a class="boton-entrar" href="/app/">Entrar</a>
+  </header>
+
+  <main class="columnas">
+    <section class="historia" aria-labelledby="titulo">
+      <p class="estado">Fase piloto · Ya puedes unirte</p>
+      <h1 id="titulo">Unidos para encontrar respuestas</h1>
+      <p class="intro">TINNORA es una comunidad de personas que convivimos con un pitido en los oídos, junto a médicos e investigadores que quieren entenderlo.</p>
+
+      <div class="video" id="video">
+        <video controls playsinline muted preload="auto" poster="poster.jpg" src="video.mp4" aria-label="Mensaje de Toni Martínez, fundador de TINNORA"></video>
+        <p class="subtitulo" id="subtitulo" aria-live="off"></p>
+        <button class="boton-sonido" id="boton-sonido" type="button" hidden>
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+          Activar sonido
+        </button>
+        <div class="video-aviso" aria-hidden="true">
+          <svg width="56" height="56" viewBox="0 0 22 22"><circle cx="11" cy="11" r="11" fill="#FFFFFF"/><path d="M8.5 6.5l7 4.5-7 4.5z" fill="#17212B"/></svg>
+          <span>El mensaje de Toni, muy pronto</span>
+        </div>
+      </div>
+
+      <div>
+        <p class="cita">«Convivo con un pitido en los oídos y no encontraba respuestas. Por eso he creado TINNORA, y quiero que lo hagamos juntos.»</p>
+        <p class="firma">Toni Martínez, fundador de TINNORA</p>
+      </div>
+    </section>
+
+    <section class="apuntarse" aria-label="Unirse a TINNORA">
+      <div class="contador" id="contador" hidden>
+        <p>Ya somos <strong><span id="numero-personas"></span> personas</strong> esperando la apertura</p>
+      </div>
+
+      <div class="tarjeta destacada">
+        <h2>Únete a TINNORA</h2>
+        <ul class="ventajas">
+          <li>Unas preguntas sencillas, unos 10 minutos</li>
+          <li>Tus datos de salud nunca van con tu nombre</li>
+          <li>Puedes parar y seguir otro día</li>
+          <li>Sin ánimo de lucro. Solo mayores de 18 años</li>
+        </ul>
+        <a class="boton-principal enlace-boton" href="/app/">Unirme a TINNORA</a>
+        <p class="nota">¿Ya te has unido? <a href="/app/">Entra con tu email</a></p>
+      </div>
+
+      <button class="opcion-compartir" type="button" id="compartir-familiar">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></svg>
+        <span>¿Conoces a alguien con pitidos?<small>Compártelo con un amigo o familiar por WhatsApp</small></span>
+      </button>
+      <button class="enlace-otras" type="button" id="compartir-otras">Otras formas de compartir</button>
+
+      <form class="tarjeta" id="formulario" name="lista-espera" method="POST" data-netlify="true" netlify-honeypot="campo-trampa" novalidate>
+        <h2>¿Eres médico o investigador?</h2>
+        <p class="nota">Si quieres colaborar con TINNORA, déjanos tus datos y te escribiremos.</p>
+        <input type="hidden" name="form-name" value="lista-espera">
+        <input type="hidden" name="motivo" value="Médico o investigador">
+        <p class="oculto"><label>No rellenes este campo <input name="campo-trampa" tabindex="-1" autocomplete="off"></label></p>
+        <div class="campo">
+          <label for="nombre">Nombre</label>
+          <input id="nombre" name="nombre" type="text" autocomplete="name" required>
+        </div>
+        <div class="campo">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" inputmode="email" autocomplete="email" required>
+        </div>
+        <div class="campo">
+          <label for="centro">Especialidad o centro (opcional)</label>
+          <input id="centro" name="centro" type="text" autocomplete="organization">
+        </div>
+        <label class="consentimiento">
+          <input type="checkbox" name="consentimiento" value="Sí" required>
+          <span>Acepto que TINNORA guarde estos datos para contactarme sobre una posible colaboración. <a href="privacidad.html">Política de privacidad</a></span>
+        </label>
+        <p class="mensaje-error" id="error" role="alert" hidden></p>
+        <button class="boton-secundario" type="submit" id="enviar">Quiero colaborar</button>
+      </form>
+
+      <div class="tarjeta gracias" id="gracias" hidden tabindex="-1">
+        <h2>¡Gracias por tu interés!</h2>
+        <p>Te escribiremos pronto desde hola@tinnora.org.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <span>TINNORA, tinnora.org</span>
+    <a href="privacidad.html">Privacidad y aviso legal</a>
+  </footer>
+</div>
+
+<script src="subtitulos.js"></script>
+<script>
+// ---------------------------------------------------------------
+// CONTADOR: cambia este número a mano cuando quieras actualizarlo.
+// Solo se muestra a partir de 50 personas.
+var PERSONAS_APUNTADAS = 0;
+// ---------------------------------------------------------------
+
+(function () {
+  if (PERSONAS_APUNTADAS >= 50) {
+    document.getElementById("numero-personas").textContent = PERSONAS_APUNTADAS.toLocaleString("es-ES");
+    document.getElementById("contador").hidden = false;
+  }
+
+  var cajaVideo = document.getElementById("video");
+  var video = cajaVideo.querySelector("video");
+  video.addEventListener("loadedmetadata", function () { cajaVideo.classList.add("listo"); });
+
+  // Subtítulos (segundos de inicio y fin de cada frase)
+  var SUBTITULOS = window.TINNORA_SUBTITULOS || [];
+  var cajaSub = document.getElementById("subtitulo");
+  var actual = -1;
+  function pintarSubtitulo() {
+    var t = video.currentTime, idx = -1;
+    for (var i = 0; i < SUBTITULOS.length; i++) { if (t >= SUBTITULOS[i][0] && t < SUBTITULOS[i][1]) { idx = i; break; } }
+    if (idx === actual) return;
+    actual = idx; cajaSub.innerHTML = "";
+    if (idx >= 0) { var sp = document.createElement("span"); sp.textContent = SUBTITULOS[idx][2]; cajaSub.appendChild(sp); }
+  }
+  video.addEventListener("timeupdate", pintarSubtitulo);
+  video.addEventListener("seeked", pintarSubtitulo);
+
+  // Reproducción automática sin sonido al abrir la web (los navegadores no permiten empezar con sonido)
+  var botonSonido = document.getElementById("boton-sonido");
+  var sinMovimiento = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  video.muted = true;
+  if (!sinMovimiento) {
+    var intento = video.play();
+    if (intento && intento.then) intento.then(function () { botonSonido.hidden = false; }, function () {});
+  }
+  botonSonido.addEventListener("click", function () {
+    video.muted = false; video.currentTime = 0; video.play();
+    botonSonido.hidden = true;
+  });
+  video.addEventListener("volumechange", function () { if (!video.muted) botonSonido.hidden = true; });
+
+  var clases = ["", "texto-grande", "texto-muy-grande"];
+  var nivel = 0;
+  try { nivel = parseInt(localStorage.getItem("tinnora-texto") || "0", 10) || 0; } catch (e) {}
+  function aplicarTexto() {
+    document.documentElement.classList.remove("texto-grande", "texto-muy-grande");
+    if (clases[nivel]) document.documentElement.classList.add(clases[nivel]);
+  }
+  aplicarTexto();
+  document.getElementById("tamano-texto").addEventListener("click", function () {
+    nivel = (nivel + 1) % clases.length;
+    aplicarTexto();
+    try { localStorage.setItem("tinnora-texto", String(nivel)); } catch (e) {}
+  });
+
+  var enlace = "https://tinnora.org/";
+  var textoCompartir = "Conozco una comunidad para quienes tenemos pitidos en los oídos. Mira el mensaje de su fundador: " + enlace;
+
+  // WhatsApp: se abre directamente, con el texto y el enlace en un solo mensaje
+  document.getElementById("compartir-familiar").addEventListener("click", function () {
+    window.location.href = "https://wa.me/?text=" + encodeURIComponent(textoCompartir);
+  });
+
+  // Otras apps: solo se comparte el enlace (así ninguna app lo convierte en un archivo de texto)
+  var otras = document.getElementById("compartir-otras");
+  otras.addEventListener("click", function () {
+    if (navigator.share) {
+      navigator.share({ title: "TINNORA", url: enlace }).catch(function () {});
+    } else if (navigator.clipboard) {
+      navigator.clipboard.writeText(enlace).then(function () { otras.textContent = "Enlace copiado"; });
+    }
+  });
+
+  var formulario = document.getElementById("formulario");
+  var error = document.getElementById("error");
+  var enviar = document.getElementById("enviar");
+  var gracias = document.getElementById("gracias");
+
+  function mostrarError(texto) { error.textContent = texto; error.hidden = false; }
+  function restaurarBoton() { enviar.disabled = false; enviar.textContent = "Quiero colaborar"; }
+
+  formulario.addEventListener("submit", function (evento) {
+    evento.preventDefault();
+    error.hidden = true;
+    var datos = new FormData(formulario);
+    var email = (datos.get("email") || "").trim();
+
+    if (!(datos.get("nombre") || "").trim()) return mostrarError("Escribe tu nombre.");
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return mostrarError("Revisa el email: parece que falta algo.");
+    if (!datos.get("consentimiento")) return mostrarError("Para apuntarte, marca la casilla de privacidad.");
+
+    enviar.disabled = true;
+    enviar.textContent = "Enviando…";
+
+    var controlador = window.AbortController ? new AbortController() : null;
+    var temporizador = setTimeout(function () { if (controlador) controlador.abort(); }, 15000);
+
+    fetch("/", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams(datos).toString(),
+      signal: controlador ? controlador.signal : undefined
+    }).then(function (respuesta) {
+      clearTimeout(temporizador);
+      if (!respuesta.ok) throw new Error("envio");
+      formulario.hidden = true;
+      restaurarBoton();
+      gracias.hidden = false;
+      gracias.focus();
+    }).catch(function () {
+      clearTimeout(temporizador);
+      mostrarError("No se ha podido enviar. Revisa tu conexión y vuelve a pulsar «Quiero colaborar».");
+      restaurarBoton();
+    });
+  });
+})();
+</script>
+<!-- Cloudflare Web Analytics (visitas agregadas, sin cookies) --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0a5485d31c3149eeae7cac70e9e8a76a"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

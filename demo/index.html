@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TINNORA · Demo de la primera conversación</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#145A66">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Ccircle cx='9' cy='17' r='4' fill='%23145A66'/%3E%3Cpath d='M16 9a11 11 0 0 1 0 16' stroke='%23145A66' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Cpath d='M22 5a17 17 0 0 1 0 24' stroke='%23145A66' stroke-width='3' fill='none' stroke-linecap='round' opacity='.55'/%3E%3C/svg%3E">
+<style>
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("../fonts/atkinson-regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("../fonts/atkinson-bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+:root {
+  --fondo: #F6F4EF; --tinta: #17212B; --suave: #3E4955; --tenue: #4A5561;
+  --principal: #145A66; --principal-oscuro: #0E434C; --principal-claro: #DCEBEC;
+  --borde: #C9CFCF; --blanco: #FFFFFF; --aviso: #8A4B00; --aviso-fondo: #FFF3DF; --urgente: #A3261B; --urgente-fondo: #FCE9E6;
+}
+html { font-size: 100%; }
+html.texto-grande { font-size: 112.5%; }
+html.texto-muy-grande { font-size: 125%; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--fondo); color: var(--tinta); font-family: "Atkinson Hyperlegible", "Segoe UI", system-ui, -apple-system, sans-serif; font-size: 1.1875rem; line-height: 1.45; }
+:focus-visible { outline: 3px solid #E08A1E; outline-offset: 3px; }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.app { height: 100vh; height: 100dvh; display: flex; flex-direction: column; max-width: 44rem; margin: 0 auto; background: var(--fondo); }
+.cabecera { display: flex; align-items: center; gap: .75rem; padding: .875rem 1rem; background: var(--blanco); border-bottom: 1px solid #DDE2E2; }
+.cabecera-textos { display: flex; flex-direction: column; flex-grow: 1; min-width: 0; }
+.cabecera-textos strong { font-size: 1.25rem; letter-spacing: .06em; }
+.cabecera-textos span { font-size: .95rem; color: var(--tenue); }
+.boton-redondo { min-width: 3rem; height: 3rem; padding: 0 .8rem; border-radius: 1.5rem; border: 2px solid var(--borde); background: var(--blanco); color: var(--tinta); font: inherit; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+.franja-demo { margin: 0; padding: .5rem 1rem; background: var(--principal-claro); color: var(--principal-oscuro); font-size: .95rem; font-weight: 700; text-align: center; }
+.progreso { height: 6px; background: #DDE2E2; }
+.progreso div { height: 6px; width: 0; background: var(--principal); transition: width .4s ease; }
+
+.mensajes { flex: 1; overflow-y: auto; padding: 1.125rem 1rem 1rem; display: flex; flex-direction: column; gap: .625rem; }
+.burbuja { max-width: 85%; padding: .8rem 1rem; border-radius: 1.125rem; font-size: 1.1875rem; line-height: 1.45; white-space: pre-line; }
+.ia { align-self: flex-start; background: var(--blanco); border-bottom-left-radius: .375rem; }
+.yo { align-self: flex-end; background: var(--principal); color: var(--blanco); border-bottom-right-radius: .375rem; font-weight: 700; }
+.etiqueta-pregunta { align-self: flex-start; font-size: .9rem; font-weight: 700; color: var(--tenue); margin: .5rem 0 -.25rem .25rem; }
+.alerta { align-self: stretch; max-width: none; border: 2px solid var(--aviso); background: var(--aviso-fondo); color: #4A2A00; }
+.alerta.urgente { border-color: var(--urgente); background: var(--urgente-fondo); color: #5A120B; }
+.alerta strong { display: block; margin-bottom: .25rem; }
+.escribiendo { align-self: flex-start; background: var(--blanco); border-radius: 1.125rem; padding: .9rem 1.1rem; display: flex; gap: .35rem; }
+.escribiendo span { width: .5rem; height: .5rem; border-radius: 50%; background: #9AA5A8; animation: punto 1s infinite ease-in-out; }
+.escribiendo span:nth-child(2) { animation-delay: .15s; } .escribiendo span:nth-child(3) { animation-delay: .3s; }
+@keyframes punto { 0%, 80%, 100% { opacity: .3; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+
+.resumen { align-self: stretch; background: var(--blanco); border-radius: 1.125rem; padding: 1.125rem 1.25rem; }
+.resumen h2 { margin: 0 0 .75rem; font-size: 1.375rem; }
+.resumen dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: .5rem 1rem; }
+.resumen dt { color: var(--tenue); }
+.resumen dd { margin: 0; font-weight: 700; }
+
+.respuestas { max-height: 60vh; max-height: 60dvh; overflow-y: auto; padding: .875rem 1rem calc(1rem + env(safe-area-inset-bottom)); background: var(--blanco); border-top: 1px solid #DDE2E2; display: flex; flex-direction: column; gap: .625rem; }
+.opciones { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: .5rem; }
+.opcion { min-height: 3.5rem; padding: .5rem .875rem; border-radius: .875rem; border: 2px solid var(--principal); background: var(--blanco); color: var(--principal-oscuro); font: inherit; font-size: 1.125rem; font-weight: 700; cursor: pointer; text-align: center; }
+@media (hover: hover) { .opcion:hover { background: var(--principal-claro); } }
+.opcion[aria-pressed="true"] { background: var(--principal); color: var(--blanco); }
+.escala { display: grid; grid-template-columns: repeat(11, 1fr); gap: .3rem; }
+.escala .opcion { min-height: 3.25rem; padding: 0; font-size: 1.125rem; min-width: 0; }
+.escala-leyenda { display: flex; justify-content: space-between; gap: 1rem; font-size: .95rem; color: var(--tenue); }
+@media (max-width: 30rem) { .escala { grid-template-columns: repeat(6, 1fr); } }
+.principal { min-height: 3.75rem; border-radius: 1.875rem; border: none; background: var(--principal); color: var(--blanco); font: inherit; font-size: 1.25rem; font-weight: 700; cursor: pointer; }
+.principal:disabled { opacity: .45; cursor: not-allowed; }
+.saltar { align-self: center; min-height: 2.75rem; padding: 0 .75rem; border: none; background: none; color: var(--tenue); font: inherit; font-size: 1.0625rem; font-weight: 700; text-decoration: underline; cursor: pointer; }
+.campo-texto { display: flex; gap: .5rem; }
+.campo-texto input { flex: 1; min-width: 0; height: 3.5rem; padding: 0 1rem; border-radius: .875rem; border: 2px solid var(--borde); font: inherit; font-size: 1.25rem; color: var(--tinta); }
+.campo-texto input:focus, .campo-texto select:focus { border-color: var(--principal); }
+.campo-texto select { flex: 1; min-width: 0; height: 3.5rem; padding: 0 .75rem; border-radius: .875rem; border: 2px solid var(--borde); background: var(--blanco); font: inherit; font-size: 1.125rem; color: var(--tinta); }
+.aviso-campo { margin: 0; color: var(--urgente); font-size: 1rem; font-weight: 700; }
+.campo-texto .principal { padding: 0 1.25rem; min-height: 3.5rem; }
+.enlace-final { display: flex; align-items: center; justify-content: center; min-height: 3.5rem; border-radius: 1.75rem; border: 2px solid var(--principal); color: var(--principal); font-weight: 700; text-decoration: none; }
+
+@media (prefers-reduced-motion: reduce) { .escribiendo span { animation: none; } .progreso div { transition: none; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="cabecera">
+    <svg width="40" height="40" viewBox="0 0 34 34" aria-hidden="true"><circle cx="9" cy="17" r="4" fill="#145A66"/><path d="M16 9a11 11 0 0 1 0 16" stroke="#145A66" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M22 5a17 17 0 0 1 0 24" stroke="#145A66" stroke-width="3" fill="none" stroke-linecap="round" opacity=".55"/></svg>
+    <div class="cabecera-textos"><strong>TINNORA</strong><span>Asistente de la comunidad</span></div>
+    <button class="boton-redondo" id="tamano-texto" type="button" aria-label="Aumentar el tamaño del texto">A+</button>
+  </header>
+  <p class="franja-demo">Demo · Tus respuestas no se guardan</p>
+  <div class="progreso" aria-hidden="true"><div id="barra"></div></div>
+
+  <main class="mensajes" id="mensajes" aria-live="polite" aria-label="Conversación con TINNORA"></main>
+
+  <div class="respuestas" id="respuestas" aria-label="Tus respuestas"></div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  // ---------- Tamaño del texto (igual que en la portada) ----------
+  var clases = ["", "texto-grande", "texto-muy-grande"], nivel = 0;
+  try { nivel = parseInt(localStorage.getItem("tinnora-texto") || "0", 10) || 0; } catch (e) {}
+  function aplicarTexto() {
+    document.documentElement.classList.remove("texto-grande", "texto-muy-grande");
+    if (clases[nivel]) document.documentElement.classList.add(clases[nivel]);
+  }
+  aplicarTexto();
+  document.getElementById("tamano-texto").addEventListener("click", function () {
+    nivel = (nivel + 1) % clases.length; aplicarTexto();
+    try { localStorage.setItem("tinnora-texto", String(nivel)); } catch (e) {}
+  });
+
+  // ---------- Utilidades ----------
+  var mensajes = document.getElementById("mensajes");
+  var panel = document.getElementById("respuestas");
+  var barra = document.getElementById("barra");
+  var reducido = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var estado = { nombre: "", trato: "tu", respuestas: {} };
+
+  function T(tu, usted) { return estado.trato === "usted" && usted ? usted : tu; }
+  function esperar(ms) { return new Promise(function (r) { setTimeout(r, reducido ? 0 : ms); }); }
+  function bajar() { mensajes.scrollTop = mensajes.scrollHeight; }
+  function el(tag, clase, texto) {
+    var e = document.createElement(tag);
+    if (clase) e.className = clase;
+    if (texto != null) e.textContent = texto;
+    return e;
+  }
+  function limpiarPanel() { panel.innerHTML = ""; }
+  if (window.ResizeObserver) new ResizeObserver(function () { bajar(); }).observe(panel);
+
+  async function dice(texto, pausa) {
+    var tip = el("div", "escribiendo"); tip.setAttribute("aria-hidden", "true");
+    tip.appendChild(el("span")); tip.appendChild(el("span")); tip.appendChild(el("span"));
+    mensajes.appendChild(tip); bajar();
+    await esperar(pausa != null ? pausa : Math.min(1400, 450 + texto.length * 12));
+    tip.remove();
+    mensajes.appendChild(el("div", "burbuja ia", texto)); bajar();
+  }
+  function respondo(texto) { mensajes.appendChild(el("div", "burbuja yo", texto)); bajar(); }
+  async function alerta(titulo, texto, urgente) {
+    await esperar(500);
+    var a = el("div", "burbuja alerta" + (urgente ? " urgente" : ""));
+    a.setAttribute("role", "alert");
+    a.appendChild(el("strong", null, titulo));
+    a.appendChild(document.createTextNode(texto));
+    mensajes.appendChild(a); bajar();
+  }
+
+  // ---------- Controles de respuesta ----------
+  function botonSaltar(resolver) {
+    var s = el("button", "saltar", "Prefiero no responder"); s.type = "button";
+    s.addEventListener("click", function () { limpiarPanel(); respondo("Prefiero no responder"); resolver(null); });
+    return s;
+  }
+  function enfocarPrimero() { var b = panel.querySelector("button, input"); if (b) b.focus({ preventScroll: true }); }
+
+  function pedirUna(opciones, permitirSaltar) {
+    return new Promise(function (resolver) {
+      limpiarPanel();
+      var g = el("div", "opciones");
+      opciones.forEach(function (op) {
+        var b = el("button", "opcion", op); b.type = "button";
+        b.addEventListener("click", function () { limpiarPanel(); respondo(op); resolver(op); });
+        g.appendChild(b);
+      });
+      panel.appendChild(g);
+      if (permitirSaltar !== false) panel.appendChild(botonSaltar(resolver));
+      enfocarPrimero();
+    });
+  }
+
+  function pedirVarias(opciones, exclusiva) {
+    return new Promise(function (resolver) {
+      limpiarPanel();
+      var elegidas = [], botones = {};
+      var g = el("div", "opciones");
+      var seguir = el("button", "principal", "Continuar"); seguir.type = "button"; seguir.disabled = true;
+      opciones.forEach(function (op) {
+        var b = el("button", "opcion", op); b.type = "button"; b.setAttribute("aria-pressed", "false");
+        botones[op] = b;
+        b.addEventListener("click", function () {
+          var i = elegidas.indexOf(op);
+          if (i >= 0) { elegidas.splice(i, 1); b.setAttribute("aria-pressed", "false"); }
+          else {
+            if (exclusiva) {
+              var quitar = op === exclusiva ? elegidas.slice() : elegidas.filter(function (x) { return x === exclusiva; });
+              quitar.forEach(function (x) { elegidas.splice(elegidas.indexOf(x), 1); botones[x].setAttribute("aria-pressed", "false"); });
+            }
+            elegidas.push(op); b.setAttribute("aria-pressed", "true");
+          }
+          seguir.disabled = elegidas.length === 0;
+        });
+        g.appendChild(b);
+      });
+      seguir.addEventListener("click", function () {
+        var orden = opciones.filter(function (o) { return elegidas.indexOf(o) >= 0; });
+        limpiarPanel(); respondo(orden.join(", ")); resolver(orden);
+      });
+      panel.appendChild(el("p", "escala-leyenda", T("Puedes marcar varias opciones.", "Puede marcar varias opciones.")));
+      panel.appendChild(g);
+      panel.appendChild(seguir);
+      panel.appendChild(botonSaltar(resolver));
+      enfocarPrimero();
+    });
+  }
+
+  function pedirEscala(izquierda, derecha) {
+    return new Promise(function (resolver) {
+      limpiarPanel();
+      var g = el("div", "escala");
+      for (var n = 0; n <= 10; n++) {
+        (function (v) {
+          var b = el("button", "opcion", String(v)); b.type = "button";
+          b.setAttribute("aria-label", v + " de 10");
+          b.addEventListener("click", function () { limpiarPanel(); respondo(v + " de 10"); resolver(v); });
+          g.appendChild(b);
+        })(n);
+      }
+      var ley = el("div", "escala-leyenda");
+      ley.appendChild(el("span", null, "0 = " + izquierda)); ley.appendChild(el("span", null, "10 = " + derecha));
+      panel.appendChild(ley); panel.appendChild(g); panel.appendChild(botonSaltar(resolver));
+      enfocarPrimero();
+    });
+  }
+
+  function pedirTexto(etiqueta, ejemplo) {
+    return new Promise(function (resolver) {
+      limpiarPanel();
+      var f = el("form", "campo-texto");
+      var lab = el("label", "oculto", etiqueta); lab.setAttribute("for", "texto-libre");
+      var inp = el("input"); inp.id = "texto-libre"; inp.type = "text"; inp.autocomplete = "given-name"; inp.placeholder = ejemplo || "";
+      inp.maxLength = 40;
+      var b = el("button", "principal", "Enviar"); b.type = "submit";
+      f.appendChild(lab); f.appendChild(inp); f.appendChild(b);
+      f.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var v = inp.value.trim(); if (!v) { inp.focus(); return; }
+        limpiarPanel(); respondo(v); resolver(v);
+      });
+      panel.appendChild(f);
+      inp.focus({ preventScroll: true });
+    });
+  }
+
+  function pedirAnio() {
+    return new Promise(function (resolver) {
+      limpiarPanel();
+      var f = el("form", "campo-texto");
+      var lab = el("label", "oculto", "Año de nacimiento"); lab.setAttribute("for", "anio");
+      var inp = el("input"); inp.id = "anio"; inp.type = "text"; inp.inputMode = "numeric"; inp.maxLength = 4; inp.placeholder = "Por ejemplo, 1962";
+      var b = el("button", "principal", "Enviar"); b.type = "submit";
+      var aviso = el("p", "aviso-campo"); aviso.hidden = true; aviso.setAttribute("role", "alert");
+      f.appendChild(lab); f.appendChild(inp); f.appendChild(b);
+      f.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var v = parseInt(inp.value, 10), hoy = new Date().getFullYear();
+        if (!(v >= 1915 && v <= hoy - 14)) { aviso.textContent = "Escribe el año con cuatro cifras, por ejemplo 1962."; aviso.hidden = false; inp.focus(); return; }
+        limpiarPanel(); respondo(String(v)); resolver(v);
+      });
+      panel.appendChild(f); panel.appendChild(aviso); panel.appendChild(botonSaltar(resolver));
+      inp.focus({ preventScroll: true });
+    });
+  }
+
+  function pedirLista(etiqueta, opciones) {
+    return new Promise(function (resolver) {
+      limpiarPanel();
+      var f = el("form", "campo-texto");
+      var lab = el("label", "oculto", etiqueta); lab.setAttribute("for", "lista");
+      var sel = el("select"); sel.id = "lista";
+      var vacia = el("option", null, "Elige una opción"); vacia.value = ""; sel.appendChild(vacia);
+      opciones.forEach(function (o) { var op = el("option", null, o); op.value = o; sel.appendChild(op); });
+      var b = el("button", "principal", "Enviar"); b.type = "submit";
+      f.appendChild(lab); f.appendChild(sel); f.appendChild(b);
+      f.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (!sel.value) { sel.focus(); return; }
+        var v = sel.value; limpiarPanel(); respondo(v); resolver(v);
+      });
+      panel.appendChild(f); panel.appendChild(botonSaltar(resolver));
+      sel.focus({ preventScroll: true });
+    });
+  }
+
+  var PROVINCIAS = ["A Coruña","Álava","Albacete","Alicante","Almería","Asturias","Ávila","Badajoz","Barcelona","Bizkaia","Burgos","Cáceres","Cádiz","Cantabria","Castellón","Ceuta","Ciudad Real","Córdoba","Cuenca","Gipuzkoa","Girona","Granada","Guadalajara","Huelva","Huesca","Illes Balears","Jaén","La Rioja","Las Palmas","León","Lleida","Lugo","Madrid","Málaga","Melilla","Murcia","Navarra","Ourense","Palencia","Pontevedra","Salamanca","Santa Cruz de Tenerife","Segovia","Sevilla","Soria","Tarragona","Teruel","Toledo","Valencia","Valladolid","Zamora","Zaragoza","Fuera de España"];
+
+  var gracias = ["Gracias.", "Entendido.", "De acuerdo.", "Gracias por contármelo."];
+  var gi = 0;
+  function acuse() { var g = gracias[gi % gracias.length]; gi++; return g; }
+
+  var TOTAL = 20;
+  function progreso(n) {
+    barra.style.width = Math.round((n / TOTAL) * 100) + "%";
+  }
+  async function pregunta(n, texto) {
+    progreso(n - 1);
+    mensajes.appendChild(el("div", "etiqueta-pregunta", "Pregunta " + n + " de " + TOTAL));
+    await dice(texto);
+  }
+
+  // ---------- La conversación ----------
+  async function conversacion() {
+    mensajes.innerHTML = ""; limpiarPanel(); progreso(0);
+    estado = { nombre: "", trato: "tu", respuestas: {} }; gi = 0;
+
+    await dice("Hola. Soy TINNORA, el asistente de la comunidad.", 600);
+    await dice("Esta es una versión de demostración: puedes probar la primera conversación completa, pero no se guarda nada.");
+    await dice("Para empezar, ¿cómo te llamas?");
+    estado.nombre = await pedirTexto("Tu nombre", "Escribe tu nombre");
+
+    await dice("¿Prefieres que te trate de tú o de usted?");
+    var trato = await pedirUna(["De tú", "De usted"], false);
+    estado.trato = trato === "De usted" ? "usted" : "tu";
+
+    await dice(T("Encantado, " + estado.nombre + ". Si estás aquí es porque, como nosotros, convives con un pitido en los oídos. No te pasa solo a ti.",
+                 "Encantado, " + estado.nombre + ". Si está aquí es porque, como nosotros, convive con un pitido en los oídos. No le pasa solo a usted."));
+    await dice(T("TINNORA es una comunidad sin ánimo de lucro. Juntos contaremos nuestro día a día y lo haremos llegar, con privacidad, a médicos e investigadores.",
+                 "TINNORA es una comunidad sin ánimo de lucro. Juntos contaremos nuestro día a día y lo haremos llegar, con privacidad, a médicos e investigadores."));
+    await dice(T("No soy médico ni hago diagnósticos. Mi trabajo es escucharte y ayudarte a llevar un registro.",
+                 "No soy médico ni hago diagnósticos. Mi trabajo es escucharle y ayudarle a llevar un registro."));
+    await dice(T("Ahora te haré 20 preguntas cortas, unos 12 minutos. Puedes saltar cualquiera. ¿Empezamos?",
+                 "Ahora le haré 20 preguntas cortas, unos 12 minutos. Puede saltar cualquiera. ¿Empezamos?"));
+    var empezar = await pedirUna(["Sí, empezamos", "Mejor otro día"], false);
+    if (empezar === "Mejor otro día") {
+      await dice(T("Sin problema. Cuando quieras, aquí estaré.", "Sin problema. Cuando quiera, aquí estaré."));
+      return final(false);
+    }
+
+    var R = estado.respuestas;
+
+    // Sobre ti (en la versión real se recoge en el alta)
+    await dice(T("Primero, unos datos básicos. Ayudan a los investigadores a comparar perfiles parecidos, y nunca irán unidos a tu nombre: solo a un código.",
+                 "Primero, unos datos básicos. Ayudan a los investigadores a comparar perfiles parecidos, y nunca irán unidos a su nombre: solo a un código."));
+
+    // 1 · Año de nacimiento
+    await pregunta(1, T("¿En qué año naciste?", "¿En qué año nació?"));
+    R.anio = await pedirAnio();
+    await dice(acuse(), 400);
+
+    // 2 · Sexo
+    await pregunta(2, T("¿Con qué sexo te identificas?", "¿Con qué sexo se identifica?"));
+    R.sexo = await pedirUna(["Mujer", "Hombre", "Otro", "Prefiero no decirlo"], false);
+    await dice(acuse(), 400);
+
+    // 3 · Provincia
+    await pregunta(3, T("¿En qué provincia vives?", "¿En qué provincia vive?"));
+    R.provincia = await pedirLista("Provincia", PROVINCIAS);
+    await dice(acuse(), 400);
+
+    // 4 · Antecedentes familiares
+    await pregunta(4, T("¿Algún familiar directo (padres, hermanos o hijos) tiene o tuvo acúfenos?",
+                        "¿Algún familiar directo (padres, hermanos o hijos) tiene o tuvo acúfenos?"));
+    R.familiar = await pedirUna(["Sí", "No", "No lo sé"]);
+    await dice(acuse(), 400);
+
+    // 5 · Patologías
+    await pregunta(5, T("¿Tienes alguna de estas patologías diagnosticadas?", "¿Tiene alguna de estas patologías diagnosticadas?"));
+    R.patologias = await pedirVarias(["Tensión alta", "Colesterol alto", "Diabetes", "Tiroides", "Migrañas", "Ansiedad o depresión", "Cervicales", "Bruxismo (apretar dientes)", "Otitis frecuentes", "Ninguna"], "Ninguna");
+    if (R.patologias && R.patologias.length && R.patologias.indexOf("Ninguna") < 0) {
+      await dice(T("¿Tomas medicación de forma habitual para alguna de ellas?", "¿Toma medicación de forma habitual para alguna de ellas?"));
+      R.medicacion = await pedirUna(["Sí, todos los días", "A veces", "No"]);
+    }
+    await dice(T("Gracias. Ahora, sobre el pitido.", "Gracias. Ahora, sobre el pitido."), 500);
+
+    // 6 · A5
+    await pregunta(6, T("¿Tu trabajo es o era ruidoso? Por ejemplo, con máquinas, música alta o mucho tráfico.",
+                        "¿Su trabajo es o era ruidoso? Por ejemplo, con máquinas, música alta o mucho tráfico."));
+    R.trabajo = await pedirUna(["Sí", "No", "A veces"]);
+    await dice(acuse(), 400);
+
+    // 7 · B1
+    await pregunta(7, T("¿Desde cuándo tienes el pitido?", "¿Desde cuándo tiene el pitido?"));
+    R.desde = await pedirUna(["Menos de 3 meses", "De 3 a 12 meses", "De 1 a 5 años", "Más de 5 años"]);
+    if (R.desde === "Menos de 3 meses") await dice(T("Es reciente, así que gracias por dar el paso tan pronto.", "Es reciente, así que gracias por dar el paso tan pronto."));
+    else await dice(acuse(), 400);
+
+    // 8 · B2
+    await pregunta(8, "¿Empezó de golpe o poco a poco?");
+    R.inicio = await pedirUna(["De golpe", "Poco a poco", "No lo recuerdo"]);
+    await dice(acuse(), 400);
+
+    // 9 · B3
+    await pregunta(9, T("¿Recuerdas algo que ocurriera justo antes de que empezara?", "¿Recuerda algo que ocurriera justo antes de que empezara?"));
+    R.antes = await pedirVarias(["Ruido fuerte", "Catarro o infección", "Estrés", "Un golpe", "Medicación nueva", "Avión o buceo", "Problema dental o de mandíbula", "Nada que recuerde"]);
+    await dice(acuse(), 400);
+
+    // 10 · B4
+    await pregunta(10, T("¿Dónde lo oyes?", "¿Dónde lo oye?"));
+    R.oido = await pedirUna(["Oído izquierdo", "Oído derecho", "Los dos oídos", "Dentro de la cabeza"]);
+    await dice(acuse(), 400);
+
+    // 11 · B5
+    await pregunta(11, T("¿Cómo describirías el sonido?", "¿Cómo describiría el sonido?"));
+    R.sonido = await pedirVarias(["Pitido", "Zumbido", "Siseo", "Grillos", "Latido", "Otro"]);
+    await dice(acuse(), 400);
+
+    // 12 · B6 (señal de alerta)
+    await pregunta(12, "¿El sonido va al ritmo de tu pulso, como un latido?".replace("tu pulso", T("tu pulso", "su pulso")));
+    R.pulso = await pedirUna(["Sí", "No", "No lo sé"]);
+    if (R.pulso === "Sí") {
+      await alerta("Conviene que lo vea un médico",
+        T("Cuando el pitido va al ritmo del pulso, es recomendable que lo valore tu médico de cabecera. No es una urgencia, pero sí algo que comentar en tu próxima consulta.",
+          "Cuando el pitido va al ritmo del pulso, es recomendable que lo valore su médico de cabecera. No es una urgencia, pero sí algo que comentar en su próxima consulta."));
+      await dice("Seguimos cuando quieras.".replace("quieras", T("quieras", "quiera")), 500);
+    } else await dice(acuse(), 400);
+
+    // 13 · B7
+    await pregunta(13, T("¿Lo oyes siempre o solo a ratos?", "¿Lo oye siempre o solo a ratos?"));
+    R.frecuencia = await pedirUna(["Siempre", "A ratos", "Rara vez"]);
+    await dice(acuse(), 400);
+
+    // 14 · B9
+    await pregunta(14, T("Hoy, ¿qué volumen tiene el pitido, de 0 a 10?", "Hoy, ¿qué volumen tiene el pitido, de 0 a 10?"));
+    R.volumen = await pedirEscala("no lo oigo", "el más fuerte imaginable");
+    await dice(acuse(), 400);
+
+    // 15 · B10
+    await pregunta(15, T("¿Y cuánto te molesta hoy, de 0 a 10?", "¿Y cuánto le molesta hoy, de 0 a 10?"));
+    R.molestia = await pedirEscala("no me molesta", "insoportable");
+    if (R.molestia !== null && R.molestia >= 8) {
+      await dice(T("Siento que hoy te esté afectando tanto. Si el malestar sigue así, háblalo con tu médico: la molestia intensa tiene tratamiento y no tienes por qué aguantarla solo.",
+                   "Siento que hoy le esté afectando tanto. Si el malestar sigue así, háblelo con su médico: la molestia intensa tiene tratamiento y no tiene por qué aguantarla sin ayuda."));
+    } else await dice(T("Gracias. Separar volumen y molestia ayuda mucho a entender cada caso.", "Gracias. Separar volumen y molestia ayuda mucho a entender cada caso."));
+
+    // 16 · C1 + C1b (señal de alerta)
+    await pregunta(16, T("¿Crees que oyes peor que antes?", "¿Cree que oye peor que antes?"));
+    R.audicion = await pedirUna(["No", "Un poco", "Bastante", "Mucho"]);
+    if (R.audicion && R.audicion !== "No") {
+      await dice(T("¿Esa pérdida de audición fue de repente, en cuestión de horas o pocos días?", "¿Esa pérdida de audición fue de repente, en cuestión de horas o pocos días?"));
+      R.repentina = await pedirUna(["Sí", "No", "No lo sé"]);
+      if (R.repentina === "Sí") {
+        await alerta("Importante: consulta hoy mismo".replace("consulta", T("consulta", "consulte")),
+          T("Una pérdida de audición repentina debe valorarla un médico cuanto antes, porque tratarla pronto puede ser decisivo. Te recomiendo ir hoy a urgencias o a un otorrino.",
+            "Una pérdida de audición repentina debe valorarla un médico cuanto antes, porque tratarla pronto puede ser decisivo. Le recomiendo ir hoy a urgencias o a un otorrino."), true);
+        await dice(T("Si ya lo has consultado con un médico, podemos seguir.", "Si ya lo ha consultado con un médico, podemos seguir."), 500);
+      } else await dice(acuse(), 400);
+    } else await dice(acuse(), 400);
+
+    // 17 · C3
+    await pregunta(17, T("¿Te molestan sonidos normales que a otros no les molestan, como platos, voces altas o tráfico?",
+                         "¿Le molestan sonidos normales que a otros no les molestan, como platos, voces altas o tráfico?"));
+    R.hiperacusia = await pedirUna(["Nunca", "A veces", "A menudo", "Siempre"]);
+    await dice(acuse(), 400);
+
+    // 18 · C5
+    await pregunta(18, T("¿Tienes mareos o sensación de que todo da vueltas?", "¿Tiene mareos o sensación de que todo da vueltas?"));
+    R.mareos = await pedirUna(["Nunca", "A veces", "A menudo"]);
+    if (R.mareos === "A menudo") {
+      await alerta("Coméntalo con tu médico".replace("Coméntalo con tu", T("Coméntalo con tu", "Coméntelo con su")),
+        T("Los mareos frecuentes junto al pitido conviene que los valore un médico. Y si alguna vez un mareo viene con debilidad, dificultad para hablar o para ver, llama al 112.",
+          "Los mareos frecuentes junto al pitido conviene que los valore un médico. Y si alguna vez un mareo viene con debilidad, dificultad para hablar o para ver, llame al 112."));
+    } else await dice(acuse(), 400);
+
+    // 19 · D8
+    await pregunta(19, T("Normalmente, ¿cómo duermes, de 0 a 10?", "Normalmente, ¿cómo duerme, de 0 a 10?"));
+    R.sueno = await pedirEscala("fatal", "muy bien");
+    await dice(acuse(), 400);
+
+    // 20 · D9
+    await pregunta(20, T("Y por último: normalmente, ¿cuánto estrés tienes, de 0 a 10?", "Y por último: normalmente, ¿cuánto estrés tiene, de 0 a 10?"));
+    R.estres = await pedirEscala("nada", "muchísimo");
+    progreso(TOTAL);
+
+    await dice(T("¡Terminado, " + estado.nombre + "! Gracias por tu tiempo.", "¡Terminado, " + estado.nombre + "! Gracias por su tiempo."));
+    mostrarResumen();
+    await dice(T("En la versión real, cada semana te preguntaré cómo vas en dos minutos, y podrás ver tu evolución y preparar un resumen para tu médico.",
+                 "En la versión real, cada semana le preguntaré cómo va en dos minutos, y podrá ver su evolución y preparar un resumen para su médico."));
+    final(true);
+  }
+
+  function mostrarResumen() {
+    var R = estado.respuestas;
+    function v(x) { if (x == null) return "Sin responder"; return Array.isArray(x) ? x.join(", ") : String(x); }
+    function n(x) { return x == null ? "Sin responder" : x + " de 10"; }
+    var filas = [
+      ["Año de nacimiento", v(R.anio)], ["Sexo", v(R.sexo)], ["Provincia", v(R.provincia)],
+      ["Familiar con acúfenos", v(R.familiar)], ["Patologías", v(R.patologias)],
+      ["Desde", v(R.desde)], ["Inicio", v(R.inicio)], ["Dónde", v(R.oido)], ["Cómo suena", v(R.sonido)],
+      ["Frecuencia", v(R.frecuencia)], ["Volumen hoy", n(R.volumen)], ["Molestia hoy", n(R.molestia)],
+      ["Audición", v(R.audicion)], ["Sueño", n(R.sueno)], ["Estrés", n(R.estres)]
+    ];
+    var box = el("section", "resumen"); box.setAttribute("aria-label", "Resumen de tus respuestas");
+    box.appendChild(el("h2", null, T("Tu primer registro", "Su primer registro")));
+    var dl = el("dl");
+    filas.forEach(function (f) { dl.appendChild(el("dt", null, f[0])); dl.appendChild(el("dd", null, f[1])); });
+    box.appendChild(dl);
+    box.appendChild(el("p", "escala-leyenda", "Demostración: estos datos se borran al cerrar la página."));
+    mensajes.appendChild(box); bajar();
+  }
+
+  function final(terminado) {
+    limpiarPanel();
+    var b = el("button", "principal", terminado ? "Probar otra vez" : "Empezar ahora"); b.type = "button";
+    b.addEventListener("click", conversacion);
+    var a = el("a", "enlace-final", "Volver a tinnora.org"); a.href = "../";
+    panel.appendChild(b); panel.appendChild(a);
+    b.focus({ preventScroll: true });
+  }
+
+  conversacion();
+})();
+</script>
+<!-- Cloudflare Web Analytics (visitas agregadas, sin cookies) --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0a5485d31c3149eeae7cac70e9e8a76a"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
