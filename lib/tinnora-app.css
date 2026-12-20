@@ -98,3 +98,16 @@ legend { padding: 0; margin-bottom: .5rem; }
 .barra-relleno { display: block; height: 100%; background: var(--principal); border-radius: .45rem; }
 .barra-numero { text-align: right; font-weight: 700; }
 @media (prefers-reduced-motion: reduce) { .escribiendo span { animation: none; } .progreso div { transition: none; } }
+
+/* Pregunta semanal */
+.escala10 { display: grid; grid-template-columns: repeat(5, 1fr); gap: .5rem; }
+.escala10 .opcion { min-height: 3.75rem; padding: 0; font-size: 1.5rem; }
+.escala10 .nivel-bajo { border-color: #2F7D5B; background: #E3F1EA; color: #1E5A40; }
+.escala10 .nivel-medio { border-color: #B5721A; background: #FFF3DF; color: #6B3F00; }
+.escala10 .nivel-alto { border-color: #B3402F; background: #FCE9E6; color: #7A2014; }
+.escala10 .opcion[aria-pressed="true"] { outline: 4px solid var(--tinta); outline-offset: 2px; }
+.campo textarea { padding: .75rem 1rem; border-radius: .875rem; border: 2px solid var(--borde); background: var(--blanco); font: inherit; font-size: 1.125rem; color: var(--tinta); width: 100%; resize: vertical; }
+.campo textarea:focus { border-color: var(--principal); }
+.grafica { margin: 0; display: flex; flex-direction: column; gap: .5rem; }
+.grafica svg { display: block; }
+.grafica figcaption { font-size: .95rem; color: var(--tenue); }

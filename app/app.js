@@ -13,7 +13,7 @@
   var OMITIDA = { omitida: true };
   var CANCELADO = new Error("cancelado");
 
-  var estado = { nombre: "", trato: "tu", codigo: null, investigacion: false, respuestas: {} };
+  var estado = { nombre: "", trato: "tu", codigo: null, investigacion: false, respuestas: {}, semanal: null, historial: [] };
   var chatActual = 0;
 
   function T(tu, usted) { return estado.trato === "usted" && usted != null ? usted : tu; }
@@ -265,8 +265,10 @@
       barra.style.width = "100%";
       await dice(tok, T("¡Terminado, " + estado.nombre + "! Gracias por tu tiempo. Ya tienes tu primer registro guardado.",
                         "¡Terminado, " + estado.nombre + "! Gracias por su tiempo. Ya tiene su primer registro guardado."));
-      await dice(tok, T("Muy pronto te preguntaré cada semana cómo vas, en solo dos minutos, para que puedas ver tu evolución.",
-                        "Muy pronto le preguntaré cada semana cómo va, en solo dos minutos, para que pueda ver su evolución."));
+      if (estado.semanal) await dice(tok, T("Cada domingo a las 19:00 te llegará un email con una pregunta rápida, para que veas cómo evoluciona tu pitido.",
+                                            "Cada domingo a las 19:00 le llegará un email con una pregunta rápida, para que vea cómo evoluciona su pitido."));
+      else await dice(tok, T("Si quieres, en tu espacio puedes activar una pregunta rápida cada domingo por email, para ver cómo evoluciona tu pitido.",
+                             "Si lo desea, en su espacio puede activar una pregunta rápida cada domingo por email, para ver cómo evoluciona su pitido."));
       var ok = await pedirUna([T("Ver mi registro", "Ver mi registro")], false); vivo(tok);
       if (ok) inicio();
     } catch (e) {
@@ -306,14 +308,34 @@
       });
       r.appendChild(dl);
       vista.appendChild(r);
-      var s = el("section", "tarjeta");
-      s.appendChild(el("h2", null, "Próximamente"));
-      s.appendChild(el("p", "texto-suave", T("Un registro semanal de dos minutos y un diario donde contar lo que te pasa. Te avisaremos cuando esté listo.",
-                                             "Un registro semanal de dos minutos y un diario donde contar lo que le pasa. Le avisaremos cuando esté listo.")));
-      vista.appendChild(s);
     }
+    vista.appendChild(tarjetaSemanal());
     vista.appendChild(boton("secundario", "Mis datos y privacidad", misDatos));
     vista.appendChild(boton("enlace-boton", "Salir", salir));
+  }
+
+  function tarjetaSemanal() {
+    var s = el("section", "tarjeta");
+    var hist = estado.historial || [];
+    s.appendChild(el("h2", null, hist.length ? T("Tu evolución semanal", "Su evolución semanal") : "La pregunta de los domingos"));
+    if (hist.length && window.TINNORA_GRAFICA) s.appendChild(window.TINNORA_GRAFICA(hist));
+    if (estado.semanal) {
+      s.appendChild(el("p", "texto-suave", T("Cada domingo a las 19:00 te llega un email con una pregunta rápida: cuánto te ha molestado el pitido esta semana.",
+                                             "Cada domingo a las 19:00 le llega un email con una pregunta rápida: cuánto le ha molestado el pitido esta semana.")));
+    } else {
+      s.appendChild(el("p", "texto-suave", T("Recibe cada domingo un email con una sola pregunta, de un clic, y ve cómo evoluciona tu pitido semana a semana.",
+                                             "Reciba cada domingo un email con una sola pregunta, de un clic, y vea cómo evoluciona su pitido semana a semana.")));
+      var msg = el("p", "error"); msg.hidden = true;
+      var b = boton("principal", "Activar la pregunta semanal", async function () {
+        b.disabled = true;
+        var r = await sb.rpc("cambiar_semanal", { p_si: true });
+        b.disabled = false;
+        if (r.error) { msg.textContent = TN.mensajeError(r.error); msg.hidden = false; return; }
+        estado.semanal = true; inicio();
+      });
+      s.appendChild(b); s.appendChild(msg);
+    }
+    return s;
   }
 
   function misDatos() {
@@ -351,6 +373,30 @@
     inv.appendChild(estadoInv); inv.appendChild(bInv); inv.appendChild(msg);
     vista.appendChild(inv);
 
+    var sem = el("section", "tarjeta");
+    sem.appendChild(el("h2", null, "Pregunta semanal por email"));
+    var estadoSem = el("p", "texto-suave");
+    var bSem = el("button", "secundario"); bSem.type = "button";
+    var msgSem = el("p", "correcto"); msgSem.hidden = true; msgSem.setAttribute("role", "status");
+    function pintarSem() {
+      estadoSem.textContent = estado.semanal
+        ? T("Activada: cada domingo a las 19:00 te llega un email con una pregunta rápida.", "Activada: cada domingo a las 19:00 le llega un email con una pregunta rápida.")
+        : T("Desactivada: no te enviamos la pregunta de los domingos.", "Desactivada: no le enviamos la pregunta de los domingos.");
+      bSem.textContent = estado.semanal ? "Dejar de recibirla" : "Activar la pregunta semanal";
+    }
+    pintarSem();
+    bSem.addEventListener("click", async function () {
+      bSem.disabled = true; msgSem.hidden = true;
+      var nuevo = !estado.semanal;
+      var r = await sb.rpc("cambiar_semanal", { p_si: nuevo });
+      bSem.disabled = false;
+      if (r.error) { msgSem.className = "error"; msgSem.textContent = TN.mensajeError(r.error); msgSem.hidden = false; return; }
+      estado.semanal = nuevo; pintarSem();
+      msgSem.className = "correcto"; msgSem.textContent = "Cambio guardado."; msgSem.hidden = false;
+    });
+    sem.appendChild(estadoSem); sem.appendChild(bSem); sem.appendChild(msgSem);
+    vista.appendChild(sem);
+
     var d = el("section", "tarjeta");
     d.appendChild(el("h2", null, T("Tus respuestas", "Sus respuestas")));
     d.appendChild(el("p", "texto-suave", T("Puedes descargar una copia de todo lo que has respondido.", "Puede descargar una copia de todo lo que ha respondido.")));
@@ -376,7 +422,7 @@
         var r = await sb.rpc("borrar_mis_datos");
         if (r.error) { si.disabled = false; si.textContent = "Sí, borrar todo"; zona.appendChild(el("p", "error", TN.mensajeError(r.error))); return; }
         try { await sb.auth.signOut({ scope: "local" }); } catch (e) {}
-        estado = { nombre: "", trato: "tu", codigo: null, investigacion: false, respuestas: {} };
+        estado = { nombre: "", trato: "tu", codigo: null, investigacion: false, respuestas: {}, semanal: null, historial: [] };
         botonMenu.hidden = true; modoVista(); vista.innerHTML = "";
         vista.appendChild(el("h1", null, "Datos borrados"));
         vista.appendChild(el("p", "texto-suave", "Hemos borrado tu cuenta y todas tus respuestas. Gracias por haber participado."));
@@ -415,6 +461,7 @@
       '<label class="casilla"><input type="checkbox" id="mayor"><span>Confirmo que tengo <strong>18 años o más</strong>.</span></label>' +
       '<label class="casilla"><input type="checkbox" id="consentimiento"><span>Acepto que TINNORA guarde mis respuestas sobre mi salud para acompañarme y mostrarme mi evolución. He leído la <a href="/privacidad.html" target="_blank" rel="noopener">política de privacidad</a>.</span></label>' +
       '<label class="casilla"><input type="checkbox" id="investigacion"><span>Quiero que mis respuestas, con un código y sin mi nombre, puedan usarse en investigación sobre acúfenos. <strong>(Opcional, se puede cambiar cuando quieras)</strong></span></label>' +
+      '<label class="casilla"><input type="checkbox" id="semanal"><span>Quiero recibir cada domingo un email con una pregunta rápida sobre cómo ha ido mi semana. <strong>(Opcional, me puedo dar de baja cuando quiera)</strong></span></label>' +
       '<p class="error" id="error-alta" role="alert" hidden></p>' +
       '<button class="principal" type="submit" id="crear">Unirme</button>';
     vista.appendChild(f);
@@ -432,6 +479,7 @@
       var mayor = f.querySelector("#mayor").checked;
       var cons = f.querySelector("#consentimiento").checked;
       var inv = f.querySelector("#investigacion").checked;
+      var semanal = f.querySelector("#semanal").checked;
       var hoy = new Date().getFullYear();
       if (!nombre) return fallo("Escribe tu nombre.", f.querySelector("#nombre"));
       if (!(anio >= hoy - 110 && anio <= hoy)) return fallo("Escribe tu año de nacimiento con cuatro cifras, por ejemplo 1962.", f.querySelector("#anio"));
@@ -441,13 +489,14 @@
       var r = await sb.rpc("darme_de_alta", { p_nombre: nombre, p_trato: trato, p_anio: anio, p_sexo: sexo, p_provincia: provincia, p_mayor_de_edad: mayor, p_investigacion: inv });
       crear.disabled = false; crear.textContent = "Unirme";
       if (r.error) return fallo(TN.mensajeError(r.error));
+      try { await sb.rpc("cambiar_semanal", { p_si: semanal }); } catch (x) {}
       await cargar();
     });
   }
 
   async function salir() {
     try { await sb.auth.signOut({ scope: "local" }); } catch (e) {}
-    estado = { nombre: "", trato: "tu", codigo: null, investigacion: false, respuestas: {} };
+    estado = { nombre: "", trato: "tu", codigo: null, investigacion: false, respuestas: {}, semanal: null, historial: [] };
     botonMenu.hidden = true;
     arrancar();
   }
@@ -465,6 +514,13 @@
     if (r.error) return errorGeneral();
     estado.respuestas = {};
     r.data.forEach(function (x) { estado.respuestas[x.pregunta] = x.valor; });
+    estado.semanal = null; estado.historial = [];
+    try {
+      var ps = await sb.from("participantes").select("semanal").maybeSingle();
+      if (!ps.error && ps.data) estado.semanal = ps.data.semanal;
+      var hs = await sb.from("semanal").select("semana,molestia").not("molestia", "is", null).order("semana", { ascending: true });
+      if (!hs.error) estado.historial = hs.data || [];
+    } catch (x) {}
     botonMenu.hidden = false;
     if (primeraCompleta()) inicio(); else conversacion();
   }

@@ -3,7 +3,7 @@
   "use strict";
   var TN = window.TINNORA, el = TN.el, sb = TN.sb;
   var vista = document.getElementById("vista");
-  var ALERTAS = { pulso: "Pitido con el pulso", perdida_repentina: "Pérdida de audición repentina", mareos: "Mareos frecuentes", molestia_alta: "Molestia de 8 o más" };
+  var ALERTAS = { pulso: "Pitido con el pulso", perdida_repentina: "Pérdida de audición repentina", mareos: "Mareos frecuentes", molestia_alta: "Molestia de 8 o más", molestia_semanal: "Molestia semanal de 9 o 10" };
 
   function boton(clase, texto, fn) { var b = el("button", clase, texto); b.type = "button"; b.addEventListener("click", fn); return b; }
   function cifra(n, texto) { var c = el("div", "cifra"); c.appendChild(el("strong", null, String(n))); c.appendChild(el("span", null, texto)); return c; }
@@ -30,7 +30,18 @@
     g.appendChild(cifra(d.consienten_investigacion, "permiten uso en investigación"));
     g.appendChild(cifra(d.respuestas_7_dias, "respuestas en 7 días"));
     g.appendChild(cifra(d.alertas_7_dias, "alertas en 7 días"));
+    if (d.semanal_activos != null) {
+      g.appendChild(cifra(d.semanal_activos, "reciben la pregunta semanal"));
+      g.appendChild(cifra(d.semanal_7_dias, "respuestas semanales en 7 días"));
+    }
     vista.appendChild(g);
+    if (d.ultimo_envio) {
+      var u = d.ultimo_envio;
+      var modos = { programado: "domingo", ahora: "manual", prueba: "prueba" };
+      vista.appendChild(el("p", u.errores ? "error" : "ayuda", "Último envío semanal (" + (modos[u.modo] || u.modo) + "): " +
+        new Date(u.fecha).toLocaleString("es-ES") + " · " + (u.enviados == null ? "en curso" : u.enviados + " de " + u.destinatarios + " emails") +
+        (u.errores ? " · Error: " + u.errores : "")));
+    }
 
     var a = el("section", "tarjeta");
     a.appendChild(el("h2", null, "Alertas desde el inicio"));
