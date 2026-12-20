@@ -12,34 +12,39 @@
 <meta property="og:url" content="https://tinnora.org/acufenos/">
 <meta property="og:image" content="https://tinnora.org/og-image.jpg">
 <meta property="og:locale" content="es_ES">
-<meta name="theme-color" content="#145A66">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Ccircle cx='9' cy='17' r='4' fill='%23145A66'/%3E%3Cpath d='M16 9a11 11 0 0 1 0 16' stroke='%23145A66' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Cpath d='M22 5a17 17 0 0 1 0 24' stroke='%23145A66' stroke-width='3' fill='none' stroke-linecap='round' opacity='.55'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#14233D">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Ccircle cx='9' cy='17' r='4' fill='%23E0A800'/%3E%3Cpath d='M16 9a11 11 0 0 1 0 16' stroke='%23145A66' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Cpath d='M22 5a17 17 0 0 1 0 24' stroke='%23145A66' stroke-width='3' fill='none' stroke-linecap='round' opacity='.55'/%3E%3C/svg%3E">
 <style>
 @font-face { font-family: "Atkinson Hyperlegible"; src: url("/fonts/atkinson-regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Atkinson Hyperlegible"; src: url("/fonts/atkinson-bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Fraunces"; src: url("/fonts/fraunces-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 * { box-sizing: border-box; }
-body { margin: 0; background: #F6F4EF; color: #17212B; font-family: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif; font-size: 1.1875rem; line-height: 1.6; }
-main { max-width: 44rem; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
+body { margin: 0; background: #F3F6FA; color: #14233D; font-family: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif; font-size: 1.1875rem; line-height: 1.6; }
+main { max-width: 44rem; margin: 0 auto; padding: 0 1.25rem 3rem; }
+.franja { background: #14233D; margin: 0 -100vw; padding: .75rem 100vw; }
 a { color: #145A66; font-weight: 700; }
-:focus-visible { outline: 3px solid #E08A1E; outline-offset: 3px; }
+:focus-visible { outline: 3px solid #E0A800; outline-offset: 3px; }
 .cabecera { display: flex; align-items: center; gap: .625rem; }
-.marca { font-size: 1.375rem; font-weight: 700; letter-spacing: .19rem; color: #17212B; text-decoration: none; }
-h1 { font-size: 2.25rem; line-height: 1.15; margin: 1.5rem 0 .75rem; }
+.marca { font-size: 1.2rem; font-weight: 700; letter-spacing: .19rem; color: #FFFFFF; text-decoration: none; }
+body { overflow-x: clip; }
+h1, h2 { font-family: "Fraunces", Georgia, serif; font-weight: 400; }
+h1 { font-size: 2.4rem; line-height: 1.15; margin: 1.5rem 0 .75rem; }
 h2 { font-size: 1.5rem; line-height: 1.25; margin: 2.25rem 0 .5rem; }
 h3 { font-size: 1.1875rem; margin: 1.5rem 0 .25rem; }
 p, ul { margin: 0 0 1rem; }
 li { margin-bottom: .35rem; }
-.entradilla { font-size: 1.3125rem; color: #3E4955; }
+.entradilla { font-size: 1.3125rem; color: #4B5B75; }
 .fecha { font-size: 1rem; color: #4A5561; }
 .urgente { background: #FCE9E6; border: 2px solid #A3261B; border-radius: 1.25rem; padding: 1rem 1.25rem; color: #5A120B; }
 .urgente h3 { margin-top: 0; }
 .cita { background: #FFFFFF; border-radius: 1.25rem; padding: 1rem 1.25rem; }
 .cita h3 { margin-top: 0; }
-.unirse { background: #FFFFFF; border: 3px solid #145A66; border-radius: 1.25rem; padding: 1.25rem 1.5rem; margin-top: 2.25rem; }
+.unirse { background: #14233D; color: #E6ECF5; border: 0; border-radius: 1.25rem; padding: 1.25rem 1.5rem; margin-top: 2.25rem; }
 .unirse h2 { margin-top: 0; }
-.boton { display: flex; align-items: center; justify-content: center; min-height: 4rem; border-radius: 2rem; background: #145A66; color: #FFFFFF; font-size: 1.3125rem; text-decoration: none; }
-.boton:hover { background: #0E434C; color: #FFFFFF; }
-.aviso { font-size: 1rem; color: #3E4955; border-top: 1px solid #DDE2E2; margin-top: 2.5rem; padding-top: 1rem; }
+.unirse h2 { color: #FFFFFF; }
+.boton { display: flex; align-items: center; justify-content: center; min-height: 4rem; border-radius: 2rem; background: #FFD36E; color: #14233D; font-size: 1.3125rem; text-decoration: none; }
+.boton:hover { background: #FFDF8F; color: #14233D; }
+.aviso { font-size: 1rem; color: #4B5B75; border-top: 1px solid #D6E0EC; margin-top: 2.5rem; padding-top: 1rem; }
 </style>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "¿Qué son los acúfenos?", "url": "https://tinnora.org/acufenos/",
@@ -50,8 +55,8 @@ li { margin-bottom: .35rem; }
 </head>
 <body>
 <main>
-  <div class="cabecera">
-    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="9" cy="17" r="4" fill="#145A66"/><path d="M16 9a11 11 0 0 1 0 16" stroke="#145A66" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M22 5a17 17 0 0 1 0 24" stroke="#145A66" stroke-width="3" fill="none" stroke-linecap="round" opacity=".55"/></svg>
+  <div class="cabecera franja">
+    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="9" cy="17" r="4" fill="#FFD36E"/><path d="M16 9a11 11 0 0 1 0 16" stroke="#E6ECF5" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M22 5a17 17 0 0 1 0 24" stroke="#E6ECF5" stroke-width="3" fill="none" stroke-linecap="round" opacity=".55"/></svg>
     <a class="marca" href="/">TINNORA</a>
   </div>
 

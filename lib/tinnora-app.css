@@ -111,3 +111,16 @@ legend { padding: 0; margin-bottom: .5rem; }
 .grafica { margin: 0; display: flex; flex-direction: column; gap: .5rem; }
 .grafica svg { display: block; }
 .grafica figcaption { font-size: .95rem; color: var(--tenue); }
+
+/* ---- Sistema de diseño TINNORA (20/12/2026): noche, madrugada, sol y día ---- */
+@font-face { font-family: "Fraunces"; src: url("../fonts/fraunces-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+:root { --fondo: #F3F6FA; --tinta: #14233D; --suave: #3F4E66; --tenue: #4B5B75; --borde: #C3CCD8; --sol: #FFD36E; --noche: #14233D; }
+:focus-visible { outline-color: #E0A800; }
+.radio input:focus-visible + span { outline-color: #E0A800; }
+.cabecera { background: var(--noche); border-bottom: 0; color: #FFFFFF; }
+.cabecera-textos span { color: #C9D4E6; }
+.cabecera .boton-redondo { background: transparent; border: 1px solid #5A6C8C; color: #FFFFFF; }
+.vista h1, .vista h2 { font-family: "Fraunces", Georgia, serif; font-weight: 400; }
+.principal { background: var(--sol); color: var(--noche); }
+.principal:hover { background: #FFDF8F; }
+.codigo { font-family: "Fraunces", Georgia, serif; font-weight: 400; font-size: 1.5rem; color: var(--principal); }

@@ -8,13 +8,18 @@
 <style>
 @font-face { font-family: "Atkinson Hyperlegible"; src: url("fonts/atkinson-regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Atkinson Hyperlegible"; src: url("fonts/atkinson-bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Fraunces"; src: url("fonts/fraunces-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 * { box-sizing: border-box; }
-body { margin: 0; background: #F6F4EF; color: #17212B; font-family: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif; font-size: 1.1875rem; line-height: 1.6; }
-main { max-width: 44rem; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
+body { margin: 0; background: #F3F6FA; color: #14233D; font-family: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif; font-size: 1.1875rem; line-height: 1.6; }
+main { max-width: 44rem; margin: 0 auto; padding: 0 1.25rem 3rem; }
+body { overflow-x: clip; }
+.franja { background: #14233D; margin: 0 -100vw; padding: .5rem 100vw; display: flex; align-items: center; gap: .6rem; }
+.franja a { color: #FFFFFF; }
 a { color: #145A66; font-weight: 700; }
-:focus-visible { outline: 3px solid #E08A1E; outline-offset: 3px; }
-h1 { font-size: 2.25rem; line-height: 1.15; margin: 1.5rem 0 .5rem; }
-h2 { font-size: 1.375rem; margin: 2rem 0 .5rem; }
+:focus-visible { outline: 3px solid #E0A800; outline-offset: 3px; }
+h1, h2 { font-family: "Fraunces", Georgia, serif; font-weight: 400; }
+h1 { font-size: 2.4rem; line-height: 1.15; margin: 1.5rem 0 .5rem; }
+h2 { font-size: 1.55rem; margin: 2rem 0 .5rem; }
 p, ul { margin: 0 0 1rem; }
 .volver { display: inline-flex; align-items: center; min-height: 3rem; }
 .resumen { background: #FFFFFF; border-radius: 1.25rem; padding: 1.25rem 1.5rem; }
@@ -22,7 +27,7 @@ p, ul { margin: 0 0 1rem; }
 </head>
 <body>
 <main>
-  <a class="volver" href="/">Volver a TINNORA</a>
+  <div class="franja"><svg width="28" height="28" viewBox="0 0 34 34" aria-hidden="true"><circle cx="9" cy="17" r="4" fill="#FFD36E"/><path d="M16 9a11 11 0 0 1 0 16" stroke="#E6ECF5" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M22 5a17 17 0 0 1 0 24" stroke="#E6ECF5" stroke-width="3" fill="none" stroke-linecap="round" opacity=".55"/></svg><a class="volver" href="/">Volver a TINNORA</a></div>
   <h1>Privacidad y aviso legal</h1>
   <p>Última actualización: 20 de diciembre de 2026 · Versión 1.1</p>
 
