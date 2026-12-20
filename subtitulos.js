@@ -1,74 +1,114 @@
 // Subtítulos del vídeo: [inicio en segundos, fin en segundos, "texto"]
-// Vídeo del 20/12/2026 (56 s).
+// Vídeo del 20/12/2026 (48 s), con las palabras reales de Toni (transcripción de OpusClip).
 window.TINNORA_SUBTITULOS = [
  [
-  1.56,
-  3.7,
-  "¿Tú también oyes un pitido"
+  0.51,
+  3.05,
+  "¿Tú también oyes un pitido en silencio?"
  ],
  [
-  4.37,
-  6.65,
-  "cuando todo está en silencio?"
+  3.31,
+  4.14,
+  "Bueno, yo sí."
  ],
  [
-  7.73,
-  11.2,
-  "Yo sí. Me llamo Toni y llevo años con él."
+  4.16,
+  6.14,
+  "Me llamo Toni y llevo años con él."
  ],
  [
-  11.67,
-  18.35,
-  "Y como a muchos, nadie me ha sabido explicar bien qué me pasa."
+  6.76,
+  8.6,
+  "Y como muchos de vosotros,"
  ],
  [
-  18.91,
-  22.4,
-  "Por eso he creado TINNORA:"
+  8.62,
+  11.84,
+  "nadie me ha sabido explicar bien qué pasa."
  ],
  [
-  22.66,
-  27.75,
-  "una comunidad sin ánimo de lucro donde contamos cómo vivimos con el pitido,"
+  12.22,
+  14.6,
+  "Por eso he creado esto: TINNORA."
  ],
  [
-  28.15,
-  31.7,
-  "para que médicos e investigadores lo entiendan mejor."
+  15.04,
+  16.9,
+  "Una comunidad sin ánimo de lucro"
  ],
  [
-  31.7,
-  33.6,
-  "Son unas preguntas sencillas,"
+  16.94,
+  18.92,
+  "donde contamos"
  ],
  [
-  33.6,
-  36.85,
-  "y luego una pregunta cada domingo, de un clic,"
+  19.16,
+  21.66,
+  "cómo vivimos con el pitido,"
  ],
  [
-  37.42,
-  41.0,
-  "para que veas cómo evoluciona el tuyo."
+  21.68,
+  23.7,
+  "o sea, básicamente qué es lo que nos pasa,"
  ],
  [
-  41.26,
-  45.2,
-  "Tus datos van siempre sin tu nombre."
+  23.72,
+  25.53,
+  "para que médicos, investigadores"
  ],
  [
-  46.17,
-  49.05,
-  "No te prometo una cura."
+  25.59,
+  26.69,
+  "lo entiendan mejor."
  ],
  [
-  49.79,
-  52.25,
-  "Te prometo que no estarás solo."
+  26.71,
+  28.94,
+  "Son unas preguntas muy sencillas"
  ],
  [
-  52.72,
-  55.7,
-  "Pulsa «Unirme» y empezamos juntos."
+  28.96,
+  30.5,
+  "y luego una preguntita cada domingo,"
+ ],
+ [
+  30.52,
+  31.96,
+  "clic: ¿cómo te ha ido la semana?,"
+ ],
+ [
+  31.98,
+  33.9,
+  "¿cómo ha evolucionado?, ¿cómo vas?"
+ ],
+ [
+  33.92,
+  35.9,
+  "Y sobre todo, tus datos"
+ ],
+ [
+  37.26,
+  38.21,
+  "no salen."
+ ],
+ [
+  38.23,
+  40.68,
+  "Y sobre todo, no te prometo una cura."
+ ],
+ [
+  40.71,
+  42.97,
+  "Simplemente, que estaremos todos juntos."
+ ],
+ [
+  42.99,
+  43.93,
+  "Únete y"
+ ],
+ [
+  44.25,
+  46.6,
+  "empezamos con el proyecto."
  ]
 ];
