@@ -525,9 +525,17 @@
     if (primeraCompleta()) inicio(); else conversacion();
   }
 
+  function introEntrada() {
+    var p = el("p", "texto-suave", "Es gratis y tardas unos 10 minutos. Así empiezas:");
+    var ol = el("ol", "pasos-entrada");
+    ["Escribe tu email aquí abajo.", "Te llega un código de 6 cifras. Si no lo ves en un minuto, mira en «correo no deseado».", "Escribes el código y empiezas."].forEach(function (t) { ol.appendChild(el("li", null, t)); });
+    var seguro = el("p", "texto-suave", "Sin contraseña. Tu email nunca se junta con tus respuestas y no te mandaremos publicidad.");
+    return [p, ol, seguro];
+  }
+
   function pieEntrada() {
     var d = el("div", "campo");
-    d.appendChild(el("p", "ayuda", "TINNORA es solo para mayores de 18 años. Si es tu primera vez, podrás unirte justo después de entrar."));
+    d.appendChild(el("p", "ayuda", "¿Ya participas? Escribe el mismo email y entrarás en tu espacio. TINNORA es solo para mayores de 18 años."));
     var a = el("a", null, "Política de privacidad"); a.href = "/privacidad.html"; a.target = "_blank"; a.rel = "noopener";
     d.appendChild(a);
     return d;
@@ -537,7 +545,7 @@
     modoVista(); subtitulo.textContent = "Mi espacio";
     if (!TN.configurado) return TN.pantallaSinConfigurar(vista);
     var s = (await sb.auth.getSession()).data.session;
-    if (!s) await TN.pantallaEntrar(vista, { pie: pieEntrada });
+    if (!s) await TN.pantallaEntrar(vista, { titulo: "Únete a TINNORA", intro: introEntrada, sinFoco: true, pie: pieEntrada });
     cargar();
   }
 

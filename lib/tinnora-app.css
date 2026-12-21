@@ -124,3 +124,5 @@ legend { padding: 0; margin-bottom: .5rem; }
 .principal { background: var(--sol); color: var(--noche); }
 .principal:hover { background: #FFDF8F; }
 .codigo { font-family: "Fraunces", Georgia, serif; font-weight: 400; font-size: 1.5rem; color: var(--principal); }
+.pasos-entrada { margin: 0 0 1rem; padding-left: 1.4rem; display: flex; flex-direction: column; gap: .4rem; }
+.pasos-entrada li::marker { font-family: "Fraunces", Georgia, serif; color: var(--principal); font-weight: 400; }
